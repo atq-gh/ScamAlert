@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main-layout}">
+<body>
+
+<div layout:fragment="content" class="container mt-4">
+
+    <h3 class="mb-3">Tin tức chống lừa đảo</h3>
+
+    <div class="row">
+        <div class="col-md-4 mb-4" th:each="p : ${posts}">
+
+            <!-- BỌC CARD BẰNG LINK -->
+            <a th:href="@{/post/{id}(id=${p.id})}"
+               class="text-decoration-none text-dark">
+
+                <div class="card h-100 shadow-sm">
+                    <img th:src="${p.image}"
+                         class="card-img-top"
+                         style="height: 200px; object-fit: cover">
+
+                    <div class="card-body">
+                        <h5 th:text="${p.title}"></h5>
+                        <p class="card-text text-muted small"
+                           th:text="${p.summary}"></p>
+                    </div>
+                </div>
+
+            </a>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

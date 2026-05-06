@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/main-layout}">
+<head>
+<title>Kiểm tra link</title>
+<meta charset="UTF-8">
+</head>
+<body>
+	<div layout:fragment="content" class="container mt-5 mb-5">
+
+		<!-- Card bao quanh form -->
+		<div class="card shadow-sm">
+			<div class="card-header bg-dark text-white">
+				<h4 class="mb-0">Kiểm tra link an toàn</h4>
+			</div>
+			<div class="card-body">
+				<form th:action="@{/check-link}" method="post" class="row g-3">
+
+					<!-- Input -->
+					<div class="col-md-9">
+						<label for="url" class="form-label">Nhập link cần kiểm tra</label>
+						<input type="text" id="url" name="url" class="form-control"
+							placeholder="https://example.com" required>
+					</div>
+
+					<!-- Button -->
+					<div class="col-md-3 d-flex align-items-end">
+						<button type="submit" class="btn btn-dark w-100">Kiểm tra</button>
+					</div>
+				</form>
+
+				<!-- Kết quả -->
+				<div th:if="${result}" class="mt-4">
+					<p
+						th:classappend="${result.contains('❌')} ? 'text-danger fw-bold' : 'text-success fw-bold'">
+						<strong>Kết quả:</strong> <span th:text="${result}"></span>
+					</p>
+				</div>
+
+			</div>
+		</div>
+
+	</div>
+</body>
+</html>

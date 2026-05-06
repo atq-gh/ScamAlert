@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/main-layout}">
+<body>
+
+	<div layout:fragment="content"
+		class="container d-flex justify-content-center align-items-center"
+		style="min-height: 70vh">
+
+		<div class="card shadow-sm p-4" style="width: 100%; max-width: 420px">
+
+			<h4 class="text-center mb-3">Đăng ký</h4>
+
+			<div th:if="${message}" th:text="${message}"
+				th:classappend="${#strings.contains(message, 'thành công')} 
+                     ? 'text-success' 
+                     : 'text-danger'"
+				class="text-center mt-2"></div>
+				
+			<form method="post" th:action="@{/register}">
+				<div class="mb-3">
+					<label>Username</label> <input name="username" class="form-control"
+						required>
+				</div>
+
+				<div class="mb-3">
+					<label>Password</label> <input type="password" name="password"
+						class="form-control" required>
+				</div>
+
+				<div class="mb-3">
+					<label>Full name</label> <input name="fullname"
+						class="form-control" required>
+				</div>
+
+				<button class="btn btn-dark w-100">Register</button>
+			</form>
+
+			<hr>
+
+			<div class="text-center">
+				<span>Đã có tài khoản?</span> <a th:href="@{/login}">Đăng nhập</a>
+			</div>
+
+		</div>
+	</div>
+
+</body>
+</html>
